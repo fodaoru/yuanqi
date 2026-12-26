@@ -213,6 +213,144 @@ body[data-theme='night'] {
   background: #15110d;
 }
 
+/* ---------- 第三图「一即一切」：雾白主题 ---------- */
+
+.app--kong {
+  --paper: #e8ece5;
+  --paper-light: #f6f8f1;
+  --ink: #1e2b25;
+  --ink-soft: #5d6d63;
+  --accent: #48685d;
+  --accent-soft: #7f9b8f;
+  --line: rgba(30, 43, 37, 0.14);
+  --line-strong: rgba(30, 43, 37, 0.3);
+
+  color: var(--ink);
+  background: var(--paper);
+  color-scheme: light;
+}
+
+.app--kong .app-wash {
+  background:
+    radial-gradient(
+      ellipse 74% 62% at 68% 34%,
+      rgba(255, 255, 250, 0.74),
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 55% 55% at 4% 4%,
+      rgba(82, 115, 101, 0.1),
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 55% 45% at 110% 90%,
+      rgba(166, 180, 160, 0.18),
+      transparent 70%
+    ),
+    var(--paper);
+}
+
+.app--kong .site-main {
+  width: 100%;
+  margin-inline: 0;
+}
+
+body[data-theme='kong'] {
+  background: #e8ece5;
+}
+
+/* ---------- 第四图「非我」：骨白 / 朱砂 ---------- */
+
+.app--feiwo {
+  --paper: #eee5d9;
+  --paper-light: #f8f1e4;
+  --ink: #2c211b;
+  --ink-soft: #756254;
+  --accent: #96503c;
+  --accent-soft: #b98c79;
+  --line: rgba(44, 33, 27, 0.14);
+  --line-strong: rgba(44, 33, 27, 0.3);
+
+  color: var(--ink);
+  background: var(--paper);
+  color-scheme: light;
+}
+
+.app--feiwo .app-wash {
+  background:
+    radial-gradient(
+      ellipse 72% 64% at 68% 38%,
+      rgba(255, 250, 236, 0.72),
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 55% 55% at 4% 4%,
+      rgba(142, 91, 69, 0.09),
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 55% 45% at 110% 90%,
+      rgba(185, 145, 112, 0.16),
+      transparent 70%
+    ),
+    var(--paper);
+}
+
+.app--feiwo .site-main {
+  width: 100%;
+  margin-inline: 0;
+}
+
+body[data-theme='feiwo'] {
+  background: #eee5d9;
+}
+
+/* ---------- 第五图「无常观」：寒青 / 暖光 ---------- */
+
+.app--wuchang {
+  --paper: #e8eceb;
+  --paper-light: #f6f8f4;
+  --ink: #1b2c31;
+  --ink-soft: #566b6e;
+  --accent: #4e7d86;
+  --accent-soft: #88a8ad;
+  --line: rgba(27, 44, 49, 0.14);
+  --line-strong: rgba(27, 44, 49, 0.3);
+
+  color: var(--ink);
+  background: var(--paper);
+  color-scheme: light;
+}
+
+.app--wuchang .app-wash {
+  background:
+    radial-gradient(
+      ellipse 58% 50% at 82% 20%,
+      rgba(255, 237, 201, 0.66),
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 55% 55% at 4% 4%,
+      rgba(91, 131, 137, 0.09),
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 55% 45% at 110% 90%,
+      rgba(180, 197, 194, 0.18),
+      transparent 70%
+    ),
+    var(--paper);
+}
+
+.app--wuchang .site-main {
+  width: 100%;
+  margin-inline: 0;
+}
+
+body[data-theme='wuchang'] {
+  background: #e8eceb;
+}
+
 .site-footer {
   display: flex;
   align-items: center;
@@ -303,8 +441,36 @@ body[data-theme='night'] {
   }
 }
 
-@media (max-width: 380px) {
+@media (max-width: 480px) {
   .brand-latin {
-    letter-spacing: 0.14em;
+    display: none;
+  }
+
+  .site-header {
+    gap: 0.8rem;
+  }
+
+  .site-nav {
+    gap: 0.55rem;
+    font-size: 0.64rem;
+    letter-spacing: 0.03em;
+  }
+}
+
+@media (max-width: 380px) {
+  .site-header {
+    gap: 0.5rem;
+  }
+
+  .site-nav {
+    gap: 0.42rem;
+    font-size: 0.61rem;
+    letter-spacing: 0.02em;
+  }
+}
+
+@media (max-width: 340px) {
+  .brand-word {
+    display: none;
   }
 }

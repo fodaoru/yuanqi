@@ -1,0 +1,251 @@
+.feiwo {
+  --feiwo-pad: max(
+    1rem,
+    calc((100vw - 1280px) / 2),
+    clamp(1rem, 3vw, 2.625rem)
+  );
+  position: relative;
+  flex: 1;
+  width: 100%;
+  min-height: 40rem;
+  overflow: hidden;
+  isolation: isolate;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.feiwo-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* ---------- 左上角：非我 与题头 ---------- */
+
+.feiwo-top {
+  position: absolute;
+  top: clamp(1.05rem, 3.2vh, 2.15rem);
+  left: var(--feiwo-pad);
+  z-index: 2;
+  max-width: min(26rem, 48vw);
+  pointer-events: none;
+}
+
+.feiwo-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin: 0 0 clamp(0.28rem, 0.65vh, 0.48rem);
+  color: var(--ink-soft);
+  font-size: 0.68rem;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.24em;
+}
+
+.feiwo-eyebrow-rule {
+  display: inline-block;
+  width: 1.7rem;
+  height: 1px;
+  background: var(--accent);
+}
+
+.feiwo-heading h1 {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: clamp(3.1rem, 6.1vw, 5.1rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+
+.feiwo-quote {
+  margin: clamp(0.5rem, 1.3vh, 0.88rem) 0 0;
+  color: var(--ink-soft);
+  font-family: var(--serif);
+  font-size: clamp(0.78rem, 0.98vw, 0.98rem);
+  line-height: 1.8;
+  letter-spacing: 0.07em;
+  white-space: nowrap;
+}
+
+/* ---------- 底部：一句说明与两只按钮 ---------- */
+
+.feiwo-foot {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0 1rem clamp(0.45rem, 1.2vh, 0.9rem);
+  text-align: center;
+  pointer-events: none;
+}
+
+.feiwo-caption {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: clamp(1rem, 1.5vw, 1.34rem);
+  font-weight: 500;
+  line-height: 1.55;
+  letter-spacing: 0.06em;
+  text-wrap: balance;
+  text-shadow: 0 1px 18px rgba(249, 241, 227, 0.9);
+}
+
+.feiwo-caption-kicker {
+  display: inline-block;
+  margin-right: 0.55em;
+  color: var(--accent);
+  font-family: var(--sans);
+  font-size: 0.64em;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  vertical-align: 0.12em;
+  white-space: nowrap;
+}
+
+.feiwo-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem 0.5rem;
+}
+
+.feiwo-hint {
+  margin: 0 0.25rem 0 0;
+  color: var(--ink-soft);
+  font-size: 0.67rem;
+  line-height: 1.5;
+  letter-spacing: 0.04em;
+  text-shadow: 0 1px 14px rgba(249, 241, 227, 0.9);
+}
+
+.feiwo-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 2.15rem;
+  padding: 0 0.9rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink-soft);
+  font-family: var(--sans);
+  font-size: 0.65rem;
+  line-height: 1;
+  letter-spacing: 0.12em;
+  cursor: pointer;
+  pointer-events: auto;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.feiwo-button:hover {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.feiwo-button:active {
+  transform: scale(0.96);
+}
+
+.feiwo-button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+@media (max-width: 700px) {
+  .feiwo {
+    min-height: 38rem;
+  }
+
+  .feiwo-top {
+    top: 0.85rem;
+    max-width: 100%;
+  }
+
+  .feiwo-eyebrow {
+    gap: 0.5rem;
+    margin-bottom: 0.35rem;
+    font-size: 0.6rem;
+    letter-spacing: 0.18em;
+  }
+
+  .feiwo-eyebrow-rule {
+    width: 1.3rem;
+  }
+
+  .feiwo-heading h1 {
+    font-size: clamp(2.95rem, 12.5vw, 3.6rem);
+  }
+
+  .feiwo-quote {
+    margin-top: 0.5rem;
+    font-size: 0.7rem;
+    line-height: 1.72;
+    letter-spacing: 0.035em;
+  }
+
+  .feiwo-caption {
+    font-size: clamp(0.94rem, 4vw, 1.05rem);
+    line-height: 1.5;
+    letter-spacing: 0.03em;
+  }
+
+  .feiwo-hint {
+    margin-right: 0.1rem;
+    font-size: 0.59rem;
+    letter-spacing: 0.02em;
+  }
+
+  .feiwo-button {
+    height: 2.55rem;
+    padding: 0 0.95rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .feiwo-heading h1 {
+    font-size: 2.85rem;
+  }
+
+  .feiwo-quote {
+    font-size: 0.65rem;
+  }
+
+  .feiwo-hint {
+    flex-basis: 100%;
+  }
+}
+
+@media (max-height: 680px) and (min-width: 701px) {
+  .feiwo-top {
+    top: 0.7rem;
+  }
+
+  .feiwo-heading h1 {
+    font-size: clamp(2.9rem, 5.1vw, 4.1rem);
+  }
+}
+
+@media (pointer: coarse) {
+  .feiwo-button {
+    height: 2.55rem;
+  }
+}
