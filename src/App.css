@@ -110,27 +110,107 @@
   letter-spacing: 0.21em;
 }
 
-.header-meta {
+.site-nav {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
+  gap: clamp(0.95rem, 2vw, 1.7rem);
   color: var(--ink-soft);
   font-size: 0.72rem;
   line-height: 1;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.12em;
   white-space: nowrap;
 }
 
-.header-dot {
-  width: 0.25rem;
-  height: 0.25rem;
-  border-radius: 50%;
-  background: var(--accent);
+.site-nav a {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.42em;
+  padding-block: 0.45rem;
+  border-bottom: 1px solid transparent;
+  color: var(--ink-soft);
+  text-decoration: none;
+  transition:
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.site-nav a:hover {
+  border-color: var(--line-strong);
+  color: var(--ink);
+}
+
+.site-nav a[aria-current='page'] {
+  border-color: var(--accent);
+  color: var(--ink);
+}
+
+.site-nav-index {
+  font-family: var(--serif);
+  font-size: 0.62rem;
+  letter-spacing: 0.04em;
+  opacity: 0.5;
+}
+
+.site-nav a[aria-current='page'] .site-nav-index {
+  color: var(--accent-soft);
+  opacity: 1;
+}
+
+.site-nav a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 2px;
 }
 
 .site-main {
   flex: 1;
   display: flex;
+}
+
+/* ---------- 第二图：夜墨主题 ---------- */
+
+.app--night {
+  --paper: #15110d;
+  --paper-light: #f7f0e4;
+  --ink: #efe2cc;
+  --ink-soft: #a99a86;
+  --accent: #d06b4b;
+  --accent-soft: #dda18d;
+  --line: rgba(239, 226, 205, 0.13);
+  --line-strong: rgba(239, 226, 205, 0.32);
+
+  color: var(--ink);
+  background: var(--paper);
+  color-scheme: dark;
+}
+
+.app--night .app-wash {
+  background:
+    radial-gradient(
+      ellipse 70% 60% at 60% 48%,
+      rgba(176, 118, 82, 0.16),
+      transparent 62%
+    ),
+    radial-gradient(
+      ellipse 45% 45% at 6% 0%,
+      rgba(208, 107, 75, 0.07),
+      transparent 70%
+    ),
+    var(--paper);
+}
+
+.app--night .app-wash::after {
+  opacity: 0.035;
+  mix-blend-mode: screen;
+}
+
+.app--night .site-main {
+  width: 100%;
+  margin-inline: 0;
+}
+
+body[data-theme='night'] {
+  background: #15110d;
 }
 
 .site-footer {
@@ -200,10 +280,6 @@
 }
 
 @media (max-width: 680px) {
-  .header-meta {
-    display: none;
-  }
-
   .site-footer {
     flex-direction: column;
     gap: 0.55rem;
@@ -212,6 +288,18 @@
 
   .source-line {
     gap: 0.2em 0.55em;
+  }
+}
+
+@media (max-width: 600px) {
+  .site-nav {
+    gap: 0.8rem;
+    font-size: 0.69rem;
+    letter-spacing: 0.06em;
+  }
+
+  .site-nav-index {
+    display: none;
   }
 }
 
