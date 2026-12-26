@@ -1,0 +1,75 @@
+:root {
+  --paper: #f1ebde;
+  --paper-light: #f8f4ea;
+  --ink: #272319;
+  --ink-soft: #655c4e;
+  --accent: #a94a2e;
+  --accent-soft: #c17a62;
+  --line: rgba(39, 35, 25, 0.14);
+  --line-strong: rgba(39, 35, 25, 0.3);
+  --serif:
+    'Songti SC', 'Noto Serif SC', 'Source Han Serif SC', 'STSong', 'SimSun',
+    serif;
+  --sans:
+    'PingFang SC', 'Hiragino Sans GB', 'Noto Sans SC', 'Microsoft YaHei',
+    system-ui, sans-serif;
+
+  color: var(--ink);
+  background: var(--paper);
+  font-family: var(--sans);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  background: var(--paper);
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100svh;
+}
+
+#root {
+  min-height: 100svh;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  font: inherit;
+}
+
+::selection {
+  background: rgba(169, 74, 46, 0.2);
+  color: var(--ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
