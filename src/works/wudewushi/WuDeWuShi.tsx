@@ -3,6 +3,7 @@ import {
   computeWudeLayout,
   drawWudeScene,
   phaseAt,
+  wudeVerdictAt,
   type WudeLayout,
 } from './scenes'
 import './WuDeWuShi.css'
@@ -15,14 +16,21 @@ interface Runtime {
 
 type Status = 'idle' | 'playing' | 'paused'
 
+type Verdict = '得' | '失'
+
+const VERDICT_COPY = {
+  得: '心里用虚线画了一个框；在框内，得名、得利、得一把壶，便都说成是我的。',
+  失: '心里那个虚线框还在；失名、失利、失一把壶，出了框，便都说不是我的。',
+} as const
+
 const PHASES = [
   {
     kicker: '其一',
-    caption: '藏舟于壑，藏山于泽，谓之固矣。',
+    caption: VERDICT_COPY.得,
   },
   {
     kicker: '其二',
-    caption: '夜半有力者负之而走，昧者不知也。',
+    caption: VERDICT_COPY.失,
   },
   {
     kicker: '其三',
@@ -30,7 +38,7 @@ const PHASES = [
   },
   {
     kicker: '其四',
-    caption: '故圣人将游于物之所不得遁而皆存。',
+    caption: '圣人的框是天下；怎么移动，都在其中，无得无失。',
   },
 ] as const
 
@@ -57,6 +65,7 @@ export default function WuDeWuShi() {
     prefersReducedMotion() ? 'idle' : 'playing',
   )
   const [phase, setPhase] = useState(0)
+  const [verdict, setVerdict] = useState<Verdict>(() => wudeVerdictAt(0))
 
   useEffect(() => {
     const canvas = canvasRef.current
@@ -76,6 +85,7 @@ export default function WuDeWuShi() {
     let frameId = 0
     let previous = performance.now()
     let lastPhase = -1
+    let lastVerdict = wudeVerdictAt(0)
 
     const resize = () => {
       const rect = canvas.getBoundingClientRect()
@@ -113,6 +123,12 @@ export default function WuDeWuShi() {
         setPhase(nextPhase)
       }
 
+      const nextVerdict = wudeVerdictAt(runtime.elapsed, runtime.layout?.wide ?? false)
+      if (nextVerdict !== lastVerdict) {
+        lastVerdict = nextVerdict
+        setVerdict(nextVerdict)
+      }
+
       const layout = runtime.layout
       if (layout) drawWudeScene(context, layout, runtime.elapsed)
       frameId = window.requestAnimationFrame(frame)
@@ -147,11 +163,14 @@ export default function WuDeWuShi() {
     runtime.playing = !reduced
     setStatus(reduced ? 'idle' : 'playing')
     setPhase(0)
+    setVerdict('得')
   }
 
   const runLabel =
     status === 'playing' ? '暂停' : status === 'paused' ? '继续' : '开始'
   const current = PHASES[phase]
+  const caption =
+    phase < 2 ? VERDICT_COPY[verdict] : current.caption
 
   return (
     <section
@@ -159,13 +178,14 @@ export default function WuDeWuShi() {
       className="wude"
       data-phase={phase}
       data-status={status}
+      data-verdict={verdict}
       aria-labelledby="wude-title"
     >
       <canvas
         ref={canvasRef}
         className="wude-canvas"
         role="img"
-        aria-label="深夜里，两扇圆窗：一扇里，舟藏于壑；一扇里，山藏于泽。夜半，一道大浪把整条谷和整片泽负重而去。镜头退开，才发现谷与泽只是更大天地里的一角；天下没有边框，船、山、月、水都在。最后，一个戴斗笠的人独自撑船，缓缓游向湖心。"
+        aria-label="米白纸色的夜湖上，一只紫砂壶在一个虚线小方框里。小框的起笔处悬着一枚留白圆形的「心」记，那是人心画出的得失之框，虚线表示得失并不实：壶在框内亮起「得」，移出框外就亮「失」。镜头退远，小框缩成纸色里的一格；它外面显出以整个天下为界的实线大框，壶始终在大框之内。此后壶仍在小框内外来回，得与失的印随它切换，但它从未出过天下。得名、得利、得一把壶，都是人心画出的虚线小框；圣人的框是天下，所以无得无失。"
       />
 
       <div className="wude-top">
@@ -185,8 +205,11 @@ export default function WuDeWuShi() {
 
       <div className="wude-foot">
         <p className="wude-caption" aria-live="polite">
+          <span className="wude-verdict" aria-hidden="true">
+            {verdict}
+          </span>
           <span className="wude-caption-kicker">{current.kicker}</span>
-          {current.caption}
+          {caption}
         </p>
         <div className="wude-actions">
           <p className="wude-hint">《庄子·大宗师》</p>

@@ -49,7 +49,7 @@ export const WORKS: readonly WorkEntry[] = [
     route: 'wudewushi',
     index: '06',
     label: '无得无失',
-    blurb: '两扇圆窗被夜半大浪托走；镜头退开，只剩没有边框的月下夜湖。',
+    blurb: '人心用虚线画了一个框，壶在内外成了得与失；圣人的框却是天下，壶从未出去。',
   },
   {
     route: 'wushengwumie',

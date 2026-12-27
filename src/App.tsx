@@ -57,7 +57,7 @@ const ROUTE_META: Record<
   wudewushi: {
     title: '无得无失 · 缘起',
     theme: 'wudewushi',
-    color: '#0f1c24',
+    color: '#f4ecda',
     appClass: 'app app--wudewushi',
   },
   wushengwumie: {
