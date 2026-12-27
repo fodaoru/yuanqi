@@ -1,42 +1,91 @@
 import { useEffect, useState } from 'react'
+import IndexPage from './works/index/IndexPage'
 import TwelveLinks from './works/twelveLinks/TwelveLinks'
 import YiHeXiang from './works/yiHeXiang/YiHeXiang'
 import Kong from './works/kong/Kong'
 import FeiWo from './works/feiwo/FeiWo'
 import WuChang from './works/wuchang/WuChang'
+import WuDeWuShi from './works/wudewushi/WuDeWuShi'
+import WuShengWuMie from './works/wushengwumie/WuShengWuMie'
+import { WORKS, isWorkRoute, type WorkRoute } from './works/catalogue'
 import './App.css'
 
 const REPO_URL = 'https://github.com/fodaoru/yuanqi'
 
-type WorkRoute = 'twelve-links' | 'yihexiang' | 'kong' | 'feiwo' | 'wuchang'
+type AppRoute = WorkRoute | 'index'
 
-const navigation: { route: WorkRoute; index: string; label: string }[] = [
-  { route: 'twelve-links', index: '01', label: '十二因缘' },
-  { route: 'yihexiang', index: '02', label: '一合相' },
-  { route: 'kong', index: '03', label: '一即一切' },
-  { route: 'feiwo', index: '04', label: '非我' },
-  { route: 'wuchang', index: '05', label: '无常观' },
-]
+const ROUTE_META: Record<
+  AppRoute,
+  { title: string; theme: string; color: string; appClass: string }
+> = {
+  index: {
+    title: '缘起 · 七图',
+    theme: 'day',
+    color: '#f1ebde',
+    appClass: 'app',
+  },
+  'twelve-links': {
+    title: '缘起 · 十二因缘',
+    theme: 'day',
+    color: '#f1ebde',
+    appClass: 'app',
+  },
+  yihexiang: {
+    title: '一合相 · 缘起',
+    theme: 'night',
+    color: '#15110d',
+    appClass: 'app app--night',
+  },
+  kong: {
+    title: '一即一切 · 缘起',
+    theme: 'kong',
+    color: '#e8ece5',
+    appClass: 'app app--kong',
+  },
+  feiwo: {
+    title: '非我 · 缘起',
+    theme: 'feiwo',
+    color: '#eee5d9',
+    appClass: 'app app--feiwo',
+  },
+  wuchang: {
+    title: '无常观 · 缘起',
+    theme: 'wuchang',
+    color: '#e8eceb',
+    appClass: 'app app--wuchang',
+  },
+  wudewushi: {
+    title: '无得无失 · 缘起',
+    theme: 'wudewushi',
+    color: '#0f1c24',
+    appClass: 'app app--wudewushi',
+  },
+  wushengwumie: {
+    title: '无生无灭 · 缘起',
+    theme: 'wushengwumie',
+    color: '#f4ecda',
+    appClass: 'app app--wushengwumie',
+  },
+}
 
-function routeFromHash(): WorkRoute {
+function routeFromHash(): AppRoute {
   const part = window.location.hash.replace(/^#\/?/, '').split('/')[0]
-  if (
-    part === 'yihexiang' ||
-    part === 'kong' ||
-    part === 'feiwo' ||
-    part === 'wuchang'
-  ) {
-    return part
-  }
-  return 'twelve-links'
+  if (part === '' || part === 'index') return 'index'
+  return isWorkRoute(part) ? part : 'index'
 }
 
 function App() {
-  const [route, setRoute] = useState<WorkRoute>(() => routeFromHash())
-  const isNight = route === 'yihexiang'
-  const isKong = route === 'kong'
-  const isFeiWo = route === 'feiwo'
-  const isWuChang = route === 'wuchang'
+  const [route, setRoute] = useState<AppRoute>(() => routeFromHash())
+  const isIndex = route === 'index'
+  const activeIndex = isIndex
+    ? -1
+    : WORKS.findIndex((work) => work.route === route)
+  const current = activeIndex >= 0 ? WORKS[activeIndex] : null
+  const previous = activeIndex > 0 ? WORKS[activeIndex - 1] : null
+  const next =
+    activeIndex >= 0 && activeIndex < WORKS.length - 1
+      ? WORKS[activeIndex + 1]
+      : null
 
   useEffect(() => {
     const handleHashChange = () => setRoute(routeFromHash())
@@ -45,100 +94,90 @@ function App() {
   }, [])
 
   useEffect(() => {
-    document.title = isNight
-      ? '一合相 · 缘起'
-      : isKong
-        ? '一即一切 · 缘起'
-        : isFeiWo
-          ? '非我 · 缘起'
-          : isWuChang
-            ? '无常观 · 缘起'
-            : '缘起 · 十二因缘'
-    document.body.dataset.theme = isNight
-      ? 'night'
-      : isKong
-        ? 'kong'
-        : isFeiWo
-          ? 'feiwo'
-          : isWuChang
-            ? 'wuchang'
-            : 'day'
+    const meta = ROUTE_META[route]
+    document.title = meta.title
+    document.body.dataset.theme = meta.theme
     document
       .querySelector('meta[name="theme-color"]')
-      ?.setAttribute(
-        'content',
-        isNight
-          ? '#15110d'
-          : isKong
-            ? '#e8ece5'
-            : isFeiWo
-              ? '#eee5d9'
-              : isWuChang
-                ? '#e8eceb'
-                : '#f1ebde',
-      )
+      ?.setAttribute('content', meta.color)
     window.scrollTo({ top: 0, left: 0, behavior: 'auto' })
-  }, [isNight, isKong, isFeiWo, isWuChang])
+  }, [route])
 
-  const appClass = isNight
-    ? 'app app--night'
-    : isKong
-      ? 'app app--kong'
-      : isFeiWo
-        ? 'app app--feiwo'
-        : isWuChang
-          ? 'app app--wuchang'
-          : 'app'
+  let page = <IndexPage />
+  if (route === 'twelve-links') page = <TwelveLinks />
+  else if (route === 'yihexiang') page = <YiHeXiang />
+  else if (route === 'kong') page = <Kong />
+  else if (route === 'feiwo') page = <FeiWo />
+  else if (route === 'wuchang') page = <WuChang />
+  else if (route === 'wudewushi') page = <WuDeWuShi />
+  else if (route === 'wushengwumie') page = <WuShengWuMie />
 
   return (
-    <div className={appClass}>
+    <div className={ROUTE_META[route].appClass}>
       <div className="app-wash" aria-hidden="true" />
 
       <header className="site-header">
         <a
           className="brand"
-          href="#/twelve-links"
-          aria-label="缘起 · 第一图 十二因缘"
+          href="#/"
+          aria-label={isIndex ? '缘起 · 作品目录' : '缘起 · 返回作品目录'}
         >
           <span className="brand-seal" aria-hidden="true">
             缘
           </span>
           <span className="brand-word">
             <span className="brand-name">缘起</span>
-            <span className="brand-latin">YUANQI · 001—005</span>
+            <span className="brand-latin">YUANQI · 001—007</span>
           </span>
         </a>
 
-        <nav className="site-nav" aria-label="作品">
-          {navigation.map((item) => {
-            const active = route === item.route
-            return (
+        {isIndex ? (
+          <nav className="chapter-nav chapter-nav--cover" aria-label="开始">
+            <a className="chapter-nav-start" href="#/twelve-links">
+              开始阅读 <span className="chapter-nav-arrow" aria-hidden="true">→</span>
+            </a>
+          </nav>
+        ) : current ? (
+          <nav className="chapter-nav" aria-label="目录与翻页">
+            <a className="chapter-nav-home" href="#/">
+              目录
+            </a>
+            <span className="chapter-nav-sep" aria-hidden="true">
+              ·
+            </span>
+            <span
+              className="chapter-nav-count"
+              aria-label={`第 ${Number(current.index)} 图，共 ${WORKS.length} 图`}
+            >
+              {current.index} / {String(WORKS.length).padStart(2, '0')}
+            </span>
+            {previous ? (
               <a
-                key={item.route}
-                href={`#/${item.route}`}
-                aria-current={active ? 'page' : undefined}
+                className="chapter-nav-step"
+                href={`#/${previous.route}`}
+                aria-label={`上一图：${previous.label}`}
+                title={`上一图：${previous.label}`}
               >
-                <span className="site-nav-index">{item.index}</span>
-                {item.label}
+                <span className="chapter-nav-arrow" aria-hidden="true">←</span>
+                <span className="chapter-nav-label">{previous.label}</span>
               </a>
-            )
-          })}
-        </nav>
+            ) : null}
+            {next ? (
+              <a
+                className="chapter-nav-step"
+                href={`#/${next.route}`}
+                aria-label={`下一图：${next.label}`}
+                title={`下一图：${next.label}`}
+              >
+                <span className="chapter-nav-label">{next.label}</span>
+                <span className="chapter-nav-arrow" aria-hidden="true">→</span>
+              </a>
+            ) : null}
+          </nav>
+        ) : null}
       </header>
 
-      <main className="site-main">
-        {isNight ? (
-          <YiHeXiang />
-        ) : isKong ? (
-          <Kong />
-        ) : isFeiWo ? (
-          <FeiWo />
-        ) : isWuChang ? (
-          <WuChang />
-        ) : (
-          <TwelveLinks />
-        )}
-      </main>
+      <main className="site-main">{page}</main>
 
       {route === 'twelve-links' && (
         <footer className="site-footer">

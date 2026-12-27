@@ -1,0 +1,250 @@
+.catalogue {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+}
+
+.catalogue-inner {
+  width: 100%;
+  padding-block: clamp(1.5rem, 5vh, 3.2rem) clamp(1rem, 3vh, 2rem);
+}
+
+.catalogue-grid {
+  display: grid;
+  grid-template-columns: minmax(14rem, 0.78fr) minmax(0, 1.22fr);
+  gap: clamp(2rem, 5.5vw, 5.5rem);
+  align-items: start;
+}
+
+.catalogue-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin: 0 0 clamp(0.55rem, 1.5vh, 0.9rem);
+  color: var(--ink-soft);
+  font-size: 0.68rem;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.2em;
+}
+
+.catalogue-eyebrow-rule {
+  display: inline-block;
+  width: 1.7rem;
+  height: 1px;
+  background: var(--accent);
+}
+
+.catalogue-hero h1 {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: clamp(4rem, 7vw, 6.5rem);
+  font-weight: 600;
+  line-height: 0.96;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+
+.catalogue-lead {
+  margin: clamp(1rem, 2.8vh, 1.7rem) 0 0;
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: clamp(1.05rem, 1.45vw, 1.32rem);
+  font-weight: 500;
+  line-height: 1.85;
+  letter-spacing: 0.06em;
+}
+
+.catalogue-intro {
+  max-width: 22rem;
+  margin: 0.7rem 0 0;
+  color: var(--ink-soft);
+  font-size: 0.8rem;
+  line-height: 1.95;
+  letter-spacing: 0.03em;
+}
+
+.catalogue-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line-strong);
+}
+
+.catalogue-list li {
+  margin: 0;
+}
+
+.catalogue-item {
+  display: grid;
+  grid-template-columns: 2.35rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.2rem 0.9rem;
+  padding: clamp(0.62rem, 1.35vh, 0.92rem) 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+  text-decoration: none;
+  transition: border-color 0.2s ease;
+}
+
+.catalogue-number {
+  align-self: start;
+  padding-top: 0.26em;
+  color: var(--accent);
+  font-family: var(--serif);
+  font-size: 0.72rem;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  opacity: 0.85;
+}
+
+.catalogue-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.22rem;
+  min-width: 0;
+}
+
+.catalogue-title {
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: clamp(1.35rem, 1.85vw, 1.72rem);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: 0.08em;
+  transition: color 0.2s ease;
+}
+
+.catalogue-blurb {
+  color: var(--ink-soft);
+  font-size: clamp(0.77rem, 0.88vw, 0.86rem);
+  line-height: 1.7;
+  letter-spacing: 0.025em;
+}
+
+.catalogue-arrow {
+  color: var(--ink-soft);
+  font-family: var(--serif);
+  font-size: 1.1rem;
+  line-height: 1;
+  opacity: 0.55;
+  transition:
+    color 0.2s ease,
+    opacity 0.2s ease,
+    transform 0.2s ease;
+}
+
+.catalogue-item:hover {
+  border-color: var(--line-strong);
+}
+
+.catalogue-item:hover .catalogue-title {
+  color: var(--accent);
+}
+
+.catalogue-item:hover .catalogue-arrow {
+  color: var(--accent);
+  opacity: 1;
+  transform: translateX(4px);
+}
+
+.catalogue-item:focus-visible {
+  border-radius: 2px;
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.catalogue-footer {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: clamp(1.4rem, 4vh, 2.2rem);
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+  color: var(--ink-soft);
+  font-size: 0.71rem;
+  line-height: 1.7;
+  letter-spacing: 0.045em;
+}
+
+.catalogue-footer p {
+  margin: 0;
+}
+
+.catalogue-cite {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  opacity: 0.72;
+}
+
+@media (max-width: 760px) {
+  .catalogue-inner {
+    padding-block: 1.6rem 1.6rem;
+  }
+
+  .catalogue-grid {
+    grid-template-columns: 1fr;
+    gap: 1.8rem;
+  }
+
+  .catalogue-hero h1 {
+    font-size: clamp(3.8rem, 17vw, 5.2rem);
+  }
+
+  .catalogue-lead {
+    margin-top: 0.85rem;
+    font-size: 1.08rem;
+    line-height: 1.75;
+  }
+
+  .catalogue-intro {
+    max-width: 28rem;
+    margin-top: 0.5rem;
+    font-size: 0.76rem;
+    line-height: 1.8;
+  }
+
+  .catalogue-title {
+    font-size: 1.42rem;
+  }
+
+  .catalogue-blurb {
+    font-size: 0.76rem;
+    line-height: 1.65;
+  }
+
+  .catalogue-item {
+    padding: 0.7rem 0;
+    grid-template-columns: 2rem minmax(0, 1fr) auto;
+    gap: 0.25rem 0.65rem;
+  }
+
+  .catalogue-footer {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.2rem;
+    margin-top: 1.6rem;
+    font-size: 0.63rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .catalogue-eyebrow {
+    font-size: 0.59rem;
+    letter-spacing: 0.15em;
+  }
+
+  .catalogue-hero h1 {
+    font-size: clamp(3.35rem, 17vw, 4.4rem);
+  }
+
+  .catalogue-title {
+    font-size: 1.3rem;
+  }
+
+  .catalogue-blurb {
+    font-size: 0.71rem;
+  }
+}
