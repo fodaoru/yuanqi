@@ -10,10 +10,11 @@ export interface WushengLayout {
 
 /** 树→材→桌→柴→饭→人→土→树；最后一项是这一段因缘链走完之后的新树。 */
 export const PHASE_STARTS = [
-  0, 3800, 7600, 11400, 15200, 19000, 22800, 27800,
+  0, 12000, 26000, 37000, 49000, 61000, 69000, 81000,
 ] as const
 
 export const FINAL_AT = PHASE_STARTS[7]
+
 
 export function phaseAt(elapsed: number) {
   if (elapsed >= FINAL_AT) return 7
@@ -401,7 +402,7 @@ function drawMatureTree(
   for (let index = 0; index < blobs.length; index += 1) {
     const blob = blobs[index]
     context.save()
-    context.globalAlpha = 0.88
+    context.globalAlpha *= 0.88
     const wash = context.createRadialGradient(
       blob.x - blob.rx * 0.3,
       blob.y - blob.ry * 0.4,
@@ -566,12 +567,7 @@ function drawLog(
   context.restore()
 }
 
-function drawTimber(context: CanvasRenderingContext2D) {
-  drawLog(context, -0.31, -0.18, 0.77, 0.19, 1, -0.012)
-  drawLog(context, 0.28, -0.17, 0.76, 0.18, 2, 0.015)
-  drawLog(context, -0.035, -0.45, 0.8, 0.185, 3, 0.008)
-
-  // 木屑
+function drawTimberChips(context: CanvasRenderingContext2D) {
   context.save()
   for (let index = 0; index < 9; index += 1) {
     context.strokeStyle = 'rgba(183, 145, 89, 0.55)'
@@ -584,6 +580,13 @@ function drawTimber(context: CanvasRenderingContext2D) {
     context.stroke()
   }
   context.restore()
+}
+
+function drawTimber(context: CanvasRenderingContext2D) {
+  drawLog(context, -0.31, -0.18, 0.77, 0.19, 1, -0.012)
+  drawLog(context, 0.28, -0.17, 0.76, 0.18, 2, 0.015)
+  drawLog(context, -0.035, -0.45, 0.8, 0.185, 3, 0.008)
+  drawTimberChips(context)
 }
 
 function drawTable(
@@ -1387,6 +1390,7 @@ function drawYoungTree(
     { x: -0.115, y: -0.63, rx: 0.13, ry: 0.085, color: '#8ca372' },
     { x: 0.12, y: -0.6, rx: 0.12, ry: 0.075, color: '#9bb185' },
   ]
+  const leafBaseAlpha = context.globalAlpha
   for (const leaf of fresh) {
     const light = context.createRadialGradient(
       leaf.x - leaf.rx * 0.3,
@@ -1399,13 +1403,14 @@ function drawYoungTree(
     light.addColorStop(0, '#c3d29d')
     light.addColorStop(0.5, leaf.color)
     light.addColorStop(1, '#71865b')
-    context.globalAlpha = 0.9
+    context.save()
+    context.globalAlpha = leafBaseAlpha * 0.9
     context.fillStyle = light
     context.beginPath()
     context.ellipse(leaf.x, leaf.y, leaf.rx, leaf.ry, 0, 0, TAU)
     context.fill()
+    context.restore()
   }
-  context.globalAlpha = 1
 
   // 叶脉
   context.strokeStyle = 'rgba(69, 93, 54, 0.35)'
@@ -1541,14 +1546,15 @@ function drawNameLayer(
   const p = phaseProgress(elapsed, phase)
   const oldState = phase
   const newState = phase + 1
-  const oldContour = 1 - smoothstep(0.2, 0.44, p)
-  const newContour = smoothstep(0.52, 0.89, p)
+  // 旧相在走近中间态时退去；中间态停住时，画面上没有相线，也没有名印。
+  const oldContour = 1 - smoothstep(0.12, 0.3, p)
+  const newContour = smoothstep(0.64, 0.94, p)
 
   drawContour(context, STATE_CONTOURS[oldState], 1, oldContour, oldState + 1)
   drawContour(context, STATE_CONTOURS[newState], newContour, 1, newState + 1)
 
-  const oldSeal = 1 - smoothstep(0.24, 0.45, p)
-  const newSeal = smoothstep(0.55, 0.86, p)
+  const oldSeal = 1 - smoothstep(0.14, 0.3, p)
+  const newSeal = smoothstep(0.68, 0.92, p)
   drawSeal(
     context,
     STATE_NAMES[oldState],
@@ -1752,55 +1758,122 @@ function drawWoodChips(
   context.restore()
 }
 
+const CUT_LOG_ROW = [
+  { x: -0.72, y: -0.19, len: 0.64, h: 0.17, seed: 1, tilt: 0 },
+  { x: 0, y: -0.19, len: 0.66, h: 0.18, seed: 2, tilt: 0 },
+  { x: 0.72, y: -0.19, len: 0.64, h: 0.17, seed: 3, tilt: 0 },
+] as const
+
+const TIMBER_LOG_TARGET = [
+  { x: -0.31, y: -0.18, len: 0.77, h: 0.19, seed: 1, tilt: -0.012 },
+  { x: 0.28, y: -0.17, len: 0.76, h: 0.18, seed: 2, tilt: 0.015 },
+  { x: -0.035, y: -0.45, len: 0.8, h: 0.185, seed: 3, tilt: 0.008 },
+] as const
+
 function drawPhase0(
   context: CanvasRenderingContext2D,
   elapsed: number,
   p: number,
 ) {
-  const treeAlpha = 1 - smoothstep(0.38, 0.63, p)
-  const timberAlpha = smoothstep(0.5, 0.84, p)
-  const treeLean = smoothstep(0.27, 0.53, p) * 0.13
-
+  // ① 树立着被锯：树身摇晃、锯子在缺口来回。② 树倒，树冠淡去。
+  // ③ 倒下的一根长干被横锯成三截。④ 三截木料滚成一叠。
+  const treeAlpha = 1 - smoothstep(0.4, 0.53, p)
+  const treeLean = smoothstep(0.25, 0.43, p) * 0.42
   if (treeAlpha > 0.002) {
     context.save()
     context.globalAlpha *= treeAlpha
     context.rotate(treeLean)
+    const shrink = 1 - smoothstep(0.22, 0.43, p) * 0.07
+    context.scale(shrink, shrink)
     drawMatureTree(context, elapsed)
     context.restore()
   }
 
   drawFloatingLeaves(context, p, 3, 14, -1.43, 0.82)
 
-  if (timberAlpha > 0.002) {
+  // 伐木锯
+  const fellSawAlpha =
+    smoothstep(0.02, 0.11, p) * (1 - smoothstep(0.37, 0.47, p))
+  if (fellSawAlpha > 0.002) {
     context.save()
-    context.globalAlpha *= timberAlpha
-    context.translate(0, 0.065 * (1 - timberAlpha))
-    drawTimber(context)
-    context.restore()
-  }
-
-  const sawAlpha =
-    smoothstep(0.12, 0.25, p) * (1 - smoothstep(0.46, 0.62, p))
-  if (sawAlpha > 0.002) {
-    context.save()
-    context.globalAlpha *= sawAlpha
+    context.globalAlpha *= fellSawAlpha
     drawSaw(
       context,
-      0.08 + Math.sin(p * TAU * 3.2) * 0.075,
+      0.08 + Math.sin(p * TAU * 4.2) * 0.07,
       -0.27,
-      Math.sin(p * TAU * 3.2),
+      Math.sin(p * TAU * 4.2),
     )
     context.restore()
   }
 
+  // 树倒以后，地上先是一整根长干
+  const longAlpha =
+    smoothstep(0.43, 0.55, p) * (1 - smoothstep(0.61, 0.7, p))
+  if (longAlpha > 0.002) {
+    context.save()
+    context.globalAlpha *= longAlpha
+    drawLog(context, 0.04, -0.215, 1.58, 0.215, 7, 0)
+    const cutProgress = smoothstep(0.54, 0.66, p)
+    context.strokeStyle = 'rgba(61, 42, 24, 0.68)'
+    context.lineWidth = 0.02
+    for (const cutX of [-0.27, 0.27]) {
+      if (cutProgress <= 0) continue
+      context.beginPath()
+      context.moveTo(cutX, -0.42)
+      context.lineTo(cutX, lerp(-0.42, 0.0, cutProgress))
+      context.stroke()
+    }
+    context.restore()
+  }
+
+  // 横锯：把长干锯成一截一截的木材
+  const cutSawAlpha =
+    smoothstep(0.52, 0.59, p) * (1 - smoothstep(0.68, 0.77, p))
+  if (cutSawAlpha > 0.002) {
+    const cutProgress = smoothstep(0.54, 0.68, p)
+    const cutX = cutProgress < 0.5 ? -0.27 : 0.27
+    context.save()
+    context.globalAlpha *= cutSawAlpha
+    context.translate(cutX, -0.34)
+    context.scale(0.56, 0.56)
+    drawSaw(context, 0, 0, Math.sin(p * TAU * 8))
+    context.restore()
+  }
+
+  // 一截一截的木材：先在原地排开，再叠成木料
+  const piecesAlpha = smoothstep(0.61, 0.73, p)
+  if (piecesAlpha > 0.002) {
+    const stack = smoothstep(0.76, 0.94, p)
+    context.save()
+    context.globalAlpha *= piecesAlpha
+    for (let index = 0; index < 3; index += 1) {
+      const from = CUT_LOG_ROW[index]
+      const to = TIMBER_LOG_TARGET[index]
+      drawLog(
+        context,
+        lerp(from.x, to.x, stack),
+        lerp(from.y, to.y, stack) - (1 - stack) * 0.012,
+        lerp(from.len, to.len, stack),
+        lerp(from.h, to.h, stack),
+        from.seed,
+        lerp(from.tilt, to.tilt, stack) + (1 - stack) * (index === 1 ? 0.028 : 0),
+      )
+    }
+    context.restore()
+    context.save()
+    context.globalAlpha *= smoothstep(0.92, 1, p)
+    drawTimberChips(context)
+    context.restore()
+  }
+
   // 锯末
-  const dust = smoothstep(0.23, 0.36, p) * (1 - smoothstep(0.65, 0.9, p))
+  const dust = smoothstep(0.12, 0.28, p) * (1 - smoothstep(0.84, 0.98, p))
   if (dust > 0.002) {
     context.save()
     context.globalAlpha *= dust
     for (let index = 0; index < 22; index += 1) {
       const dx = 0.12 + seeded(index + 5, 3) * 0.48
-      const dy = -0.27 + seeded(index + 9, 13) * 0.15 + (p - 0.3) * 0.22
+      const dy = -0.27 + seeded(index + 9, 13) * 0.15 + (p - 0.24) * 0.2
       context.fillStyle = 'rgba(208, 173, 117, 0.75)'
       context.beginPath()
       context.ellipse(dx, dy, 0.012, 0.005, index * 0.9, 0, TAU)
@@ -1810,55 +1883,140 @@ function drawPhase0(
   }
 }
 
+function drawWoodBoard(
+  context: CanvasRenderingContext2D,
+  x: number,
+  y: number,
+  width: number,
+  height: number,
+  tilt: number,
+) {
+  context.save()
+  context.translate(x, y)
+  context.rotate(tilt)
+  const wood = context.createLinearGradient(0, -height / 2, 0, height / 2)
+  wood.addColorStop(0, '#d9b382')
+  wood.addColorStop(0.5, '#c79c68')
+  wood.addColorStop(1, '#a97b4c')
+  context.fillStyle = wood
+  context.beginPath()
+  context.roundRect(-width / 2, -height / 2, width, height, 0.035)
+  context.fill()
+  context.strokeStyle = 'rgba(80, 54, 29, 0.55)'
+  context.lineWidth = 0.011
+  context.stroke()
+
+  // 木纹
+  context.save()
+  context.beginPath()
+  context.roundRect(-width / 2, -height / 2, width, height, 0.035)
+  context.clip()
+  for (let index = 0; index < 4; index += 1) {
+    const yy = -height * 0.3 + index * height * 0.22
+    context.strokeStyle = 'rgba(103, 69, 34, 0.33)'
+    context.lineWidth = 0.01
+    context.beginPath()
+    context.moveTo(-width / 2, yy)
+    context.bezierCurveTo(
+      -width * 0.2,
+      yy - height * 0.2,
+      width * 0.22,
+      yy + height * 0.18,
+      width / 2,
+      yy + height * 0.05,
+    )
+    context.stroke()
+  }
+  context.restore()
+
+  // 板头两端的断面
+  context.fillStyle = 'rgba(234, 211, 174, 0.8)'
+  context.beginPath()
+  context.ellipse(-width / 2 + 0.008, 0, 0.016, height * 0.43, 0, 0, TAU)
+  context.fill()
+  context.restore()
+}
+
 function drawPhase1(
   context: CanvasRenderingContext2D,
   elapsed: number,
   p: number,
 ) {
   void elapsed
-  const timberAlpha = 1 - smoothstep(0.18, 0.5, p)
-  const tableAlpha = smoothstep(0.31, 0.8, p)
+  const timberAlpha = 1 - smoothstep(0.12, 0.33, p)
+  const partsIn = smoothstep(0.14, 0.32, p)
+  const partsOut = 1 - smoothstep(0.63, 0.83, p)
+  const partsAlpha = partsIn * partsOut
+  const assembly = smoothstep(0.55, 0.82, p)
 
   if (timberAlpha > 0.002) {
     context.save()
     context.globalAlpha *= timberAlpha
-    context.translate(0, 0.04 * smoothstep(0.12, 0.46, p))
+    context.translate(0, 0.035 * smoothstep(0.1, 0.32, p))
     drawTimber(context)
     context.restore()
   }
 
-  if (tableAlpha > 0.002) {
+  // 先把木料破成：一张桌面、四条桌腿。
+  const boardAlpha = partsAlpha
+  if (boardAlpha > 0.002) {
     context.save()
-    context.globalAlpha *= tableAlpha
-    context.translate(0, 0.075 * (1 - tableAlpha))
-    const scale = 0.965 + tableAlpha * 0.035
-    context.scale(scale, scale)
-    drawTable(context, tableAlpha)
+    context.globalAlpha *= boardAlpha
+    const topY = lerp(-0.66, -0.58, assembly)
+    drawWoodBoard(context, 0, topY, 1.38, 0.2, -0.008)
+
+    const looseX = [-0.66, -0.23, 0.23, 0.66]
+    const joinedX = [-0.76, -0.55, 0.55, 0.76]
+    const legTilts = [-0.025, 0.018, -0.02, 0.022]
+    for (let index = 0; index < 4; index += 1) {
+      drawWoodBoard(
+        context,
+        lerp(looseX[index], joinedX[index], assembly),
+        -0.2,
+        0.115,
+        0.42,
+        lerp(legTilts[index], 0, assembly),
+      )
+    }
     context.restore()
   }
 
+  // 破料的小锯
+  const cutSawAlpha =
+    smoothstep(0.02, 0.08, p) * (1 - smoothstep(0.16, 0.27, p))
+  if (cutSawAlpha > 0.002) {
+    context.save()
+    context.globalAlpha *= cutSawAlpha
+    context.translate(0.22, -0.32)
+    context.scale(0.62, 0.62)
+    drawSaw(context, 0, Math.sin(p * TAU * 4) * 0.025, Math.sin(p * TAU * 4))
+    context.restore()
+  }
+
+  // 刨桌面
   const planeAlpha =
-    smoothstep(0.14, 0.27, p) * (1 - smoothstep(0.62, 0.8, p))
+    smoothstep(0.25, 0.35, p) * (1 - smoothstep(0.52, 0.66, p))
   if (planeAlpha > 0.002) {
+    const planeY = lerp(-0.79, -0.71, assembly)
     context.save()
     context.globalAlpha *= planeAlpha
     drawPlane(
       context,
-      Math.sin(p * TAU * 2.4) * 0.16,
-      -0.52 + Math.sin(p * TAU * 2.4) * 0.012,
-      Math.sin(p * TAU * 2.4),
+      Math.sin(p * TAU * 3.4) * 0.18,
+      planeY + Math.sin(p * TAU * 3.4) * 0.009,
+      Math.sin(p * TAU * 3.4),
     )
     context.restore()
     const chipAlpha = planeAlpha
     context.save()
     context.globalAlpha *= chipAlpha
-    for (let index = 0; index < 9; index += 1) {
-      const curlX = -0.35 + seeded(index + 23, 7) * 0.76
+    for (let index = 0; index < 11; index += 1) {
+      const curlX = -0.46 + seeded(index + 23, 7) * 0.92
       const curlY =
-        -0.61 +
-        seeded(index + 27, 11) * 0.2 +
-        Math.sin(p * 4 + index) * 0.025
-      context.strokeStyle = 'rgba(191, 150, 92, 0.6)'
+        -0.78 +
+        seeded(index + 27, 11) * 0.14 +
+        Math.sin(p * 5 + index) * 0.025
+      context.strokeStyle = 'rgba(191, 150, 92, 0.62)'
       context.lineWidth = 0.014
       context.beginPath()
       context.moveTo(curlX, curlY)
@@ -1872,6 +2030,18 @@ function drawPhase1(
       )
       context.stroke()
     }
+    context.restore()
+  }
+
+  // 桌面落下来，四条腿对上去，拼成一张桌。
+  const tableAlpha = smoothstep(0.58, 0.86, p)
+  if (tableAlpha > 0.002) {
+    context.save()
+    context.globalAlpha *= tableAlpha
+    context.translate(0, 0.055 * (1 - tableAlpha))
+    const scale = 0.965 + tableAlpha * 0.035
+    context.scale(scale, scale)
+    drawTable(context, smoothstep(0.55, 0.82, p))
     context.restore()
   }
 }
@@ -2055,8 +2225,9 @@ function drawPhase5(
   elapsed: number,
   p: number,
 ) {
-  const personAlpha = 1 - smoothstep(0.27, 0.64, p)
-  const soilAlpha = smoothstep(0.33, 0.8, p)
+  // 先让土从身前长起来，盖住下半身；人与土同在一处停几秒，再慢慢隐去人形。
+  const personAlpha = 1 - smoothstep(0.66, 0.94, p)
+  const soilAlpha = smoothstep(0.28, 0.62, p)
 
   if (personAlpha > 0.002) {
     context.save()
