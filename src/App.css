@@ -14,14 +14,19 @@
   pointer-events: none;
   background:
     radial-gradient(
-      ellipse 72% 58% at 80% 38%,
-      rgba(255, 252, 244, 0.72),
+      ellipse 68% 55% at 77% 30%,
+      rgba(255, 247, 224, 0.78),
+      transparent 68%
+    ),
+    radial-gradient(
+      ellipse 56% 50% at 7% 20%,
+      rgba(216, 199, 168, 0.32),
       transparent 70%
     ),
     radial-gradient(
-      ellipse 52% 42% at 8% 4%,
-      rgba(169, 74, 46, 0.07),
-      transparent 68%
+      ellipse 60% 55% at 95% 100%,
+      rgba(194, 179, 147, 0.35),
+      transparent 70%
     ),
     var(--paper);
 }
@@ -196,193 +201,8 @@
   display: flex;
 }
 
-/* ---------- 第二图：夜墨主题 ---------- */
+/* ---------- 全系列共用：米白 / 木色 / 朱砂纸色 ---------- */
 
-.app--night {
-  --paper: #15110d;
-  --paper-light: #f7f0e4;
-  --ink: #efe2cc;
-  --ink-soft: #a99a86;
-  --accent: #d06b4b;
-  --accent-soft: #dda18d;
-  --line: rgba(239, 226, 205, 0.13);
-  --line-strong: rgba(239, 226, 205, 0.32);
-
-  color: var(--ink);
-  background: var(--paper);
-  color-scheme: dark;
-}
-
-.app--night .app-wash {
-  background:
-    radial-gradient(
-      ellipse 70% 60% at 60% 48%,
-      rgba(176, 118, 82, 0.16),
-      transparent 62%
-    ),
-    radial-gradient(
-      ellipse 45% 45% at 6% 0%,
-      rgba(208, 107, 75, 0.07),
-      transparent 70%
-    ),
-    var(--paper);
-}
-
-.app--night .app-wash::after {
-  opacity: 0.035;
-  mix-blend-mode: screen;
-}
-
-.app--night .site-main {
-  width: 100%;
-  margin-inline: 0;
-}
-
-body[data-theme='night'] {
-  background: #15110d;
-}
-
-/* ---------- 第三图「一即一切」：雾白主题 ---------- */
-
-.app--kong {
-  --paper: #e8ece5;
-  --paper-light: #f6f8f1;
-  --ink: #1e2b25;
-  --ink-soft: #5d6d63;
-  --accent: #48685d;
-  --accent-soft: #7f9b8f;
-  --line: rgba(30, 43, 37, 0.14);
-  --line-strong: rgba(30, 43, 37, 0.3);
-
-  color: var(--ink);
-  background: var(--paper);
-  color-scheme: light;
-}
-
-.app--kong .app-wash {
-  background:
-    radial-gradient(
-      ellipse 74% 62% at 68% 34%,
-      rgba(255, 255, 250, 0.74),
-      transparent 70%
-    ),
-    radial-gradient(
-      ellipse 55% 55% at 4% 4%,
-      rgba(82, 115, 101, 0.1),
-      transparent 70%
-    ),
-    radial-gradient(
-      ellipse 55% 45% at 110% 90%,
-      rgba(166, 180, 160, 0.18),
-      transparent 70%
-    ),
-    var(--paper);
-}
-
-.app--kong .site-main {
-  width: 100%;
-  margin-inline: 0;
-}
-
-body[data-theme='kong'] {
-  background: #e8ece5;
-}
-
-/* ---------- 第四图「非我」：骨白 / 朱砂 ---------- */
-
-.app--feiwo {
-  --paper: #eee5d9;
-  --paper-light: #f8f1e4;
-  --ink: #2c211b;
-  --ink-soft: #756254;
-  --accent: #96503c;
-  --accent-soft: #b98c79;
-  --line: rgba(44, 33, 27, 0.14);
-  --line-strong: rgba(44, 33, 27, 0.3);
-
-  color: var(--ink);
-  background: var(--paper);
-  color-scheme: light;
-}
-
-.app--feiwo .app-wash {
-  background:
-    radial-gradient(
-      ellipse 72% 64% at 68% 38%,
-      rgba(255, 250, 236, 0.72),
-      transparent 70%
-    ),
-    radial-gradient(
-      ellipse 55% 55% at 4% 4%,
-      rgba(142, 91, 69, 0.09),
-      transparent 70%
-    ),
-    radial-gradient(
-      ellipse 55% 45% at 110% 90%,
-      rgba(185, 145, 112, 0.16),
-      transparent 70%
-    ),
-    var(--paper);
-}
-
-.app--feiwo .site-main {
-  width: 100%;
-  margin-inline: 0;
-}
-
-body[data-theme='feiwo'] {
-  background: #eee5d9;
-}
-
-/* ---------- 第五图「无常观」：寒青 / 暖光 ---------- */
-
-.app--wuchang {
-  --paper: #e8eceb;
-  --paper-light: #f6f8f4;
-  --ink: #1b2c31;
-  --ink-soft: #566b6e;
-  --accent: #4e7d86;
-  --accent-soft: #88a8ad;
-  --line: rgba(27, 44, 49, 0.14);
-  --line-strong: rgba(27, 44, 49, 0.3);
-
-  color: var(--ink);
-  background: var(--paper);
-  color-scheme: light;
-}
-
-.app--wuchang .app-wash {
-  background:
-    radial-gradient(
-      ellipse 58% 50% at 82% 20%,
-      rgba(255, 237, 201, 0.66),
-      transparent 70%
-    ),
-    radial-gradient(
-      ellipse 55% 55% at 4% 4%,
-      rgba(91, 131, 137, 0.09),
-      transparent 70%
-    ),
-    radial-gradient(
-      ellipse 55% 45% at 110% 90%,
-      rgba(180, 197, 194, 0.18),
-      transparent 70%
-    ),
-    var(--paper);
-}
-
-.app--wuchang .site-main {
-  width: 100%;
-  margin-inline: 0;
-}
-
-body[data-theme='wuchang'] {
-  background: #e8eceb;
-}
-
-/* ---------- 第六、七图：共用米白 / 木色 / 朱砂纸色 ---------- */
-
-.app--wudewushi,
 .app--wushengwumie {
   --paper: #f4ecda;
   --paper-light: #fbf7ec;
@@ -397,7 +217,6 @@ body[data-theme='wuchang'] {
   background: var(--paper);
 }
 
-.app--wudewushi .app-wash,
 .app--wushengwumie .app-wash {
   background:
     radial-gradient(
@@ -418,13 +237,11 @@ body[data-theme='wuchang'] {
     var(--paper);
 }
 
-.app--wudewushi .site-main,
 .app--wushengwumie .site-main {
   width: 100%;
   margin-inline: 0;
 }
 
-body[data-theme='wudewushi'],
 body[data-theme='wushengwumie'] {
   background: #f4ecda;
 }

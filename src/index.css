@@ -1,12 +1,12 @@
 :root {
-  --paper: #f1ebde;
-  --paper-light: #f8f4ea;
-  --ink: #272319;
-  --ink-soft: #655c4e;
-  --accent: #a94a2e;
-  --accent-soft: #c17a62;
-  --line: rgba(39, 35, 25, 0.14);
-  --line-strong: rgba(39, 35, 25, 0.3);
+  --paper: #f4ecda;
+  --paper-light: #fbf7ec;
+  --ink: #33352e;
+  --ink-soft: #746d5e;
+  --accent: #ad4c38;
+  --accent-soft: #8f4535;
+  --line: rgba(51, 53, 46, 0.14);
+  --line-strong: rgba(51, 53, 46, 0.3);
   --serif:
     'Songti SC', 'Noto Serif SC', 'Source Han Serif SC', 'STSong', 'SimSun',
     serif;

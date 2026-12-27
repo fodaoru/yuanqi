@@ -299,7 +299,7 @@ function drawGrain(
       else ctx.lineTo(x, y)
     }
     if (stroke.closed) ctx.closePath()
-    ctx.strokeStyle = `rgba(236, 222, 200, ${alpha.toFixed(3)})`
+    ctx.strokeStyle = `rgba(96, 74, 49, ${alpha.toFixed(3)})`
     ctx.lineWidth = stroke.width
     ctx.stroke()
   }
@@ -321,19 +321,19 @@ function drawHero(
   ctx.lineJoin = 'round'
   traceSmoothPath(ctx, points, count, closed)
 
-  ctx.strokeStyle = 'rgba(199, 106, 77, 0.075)'
+  ctx.strokeStyle = 'rgba(174, 78, 56, 0.06)'
   ctx.lineWidth = lineWidth * 7
   ctx.stroke()
 
-  ctx.strokeStyle = 'rgba(239, 225, 202, 0.1)'
+  ctx.strokeStyle = 'rgba(86, 73, 54, 0.12)'
   ctx.lineWidth = lineWidth * 2.6
   ctx.stroke()
 
   ctx.shadowColor = finished
-    ? 'rgba(244, 190, 138, 0.62)'
-    : 'rgba(243, 204, 161, 0.46)'
+    ? 'rgba(159, 79, 53, 0.48)'
+    : 'rgba(159, 79, 53, 0.34)'
   ctx.shadowBlur = finished ? lineWidth * 6 : lineWidth * 4.6
-  ctx.strokeStyle = '#f0e3ce'
+  ctx.strokeStyle = '#3f3329'
   ctx.lineWidth = lineWidth
   ctx.stroke()
   ctx.restore()
@@ -413,9 +413,9 @@ function drawScene(
     if (drawProgress < 1) {
       const tip = screenPoints[Math.min(count - 1, SAMPLE_COUNT - 1)]
       ctx.save()
-      ctx.shadowColor = 'rgba(235, 148, 99, 0.9)'
+      ctx.shadowColor = 'rgba(166, 76, 52, 0.75)'
       ctx.shadowBlur = 22
-      ctx.fillStyle = '#f2d9b9'
+      ctx.fillStyle = '#ad4c38'
       ctx.beginPath()
       ctx.arc(tip.x, tip.y, layout.lineWidth * 1.45, 0, TAU)
       ctx.fill()
