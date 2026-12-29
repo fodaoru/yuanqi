@@ -9,20 +9,20 @@ export default function IndexPage() {
           <header className="catalogue-hero">
             <p className="catalogue-eyebrow">
               <span className="catalogue-eyebrow-rule" aria-hidden="true" />
-              作品目录 · 七图
+              作品目录 · 八图
             </p>
             <h1 id="catalogue-title">缘起</h1>
             <p className="catalogue-lead">
               从十二因缘，
               <br />
-              到无生无灭。
+              到不净观。
             </p>
             <p className="catalogue-intro">
               用线条、运动与一点触摸，
               <br />
               来形象地呈现缘起、无常、
               <br />
-              无所得与无生灭的观照。
+              无我、不净与无生灭的观照。
             </p>
           </header>
 

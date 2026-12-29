@@ -6,6 +6,7 @@ export type WorkRoute =
   | 'wuchang'
   | 'wudewushi'
   | 'wushengwumie'
+  | 'bujingguan'
 
 export interface WorkEntry {
   route: WorkRoute
@@ -43,7 +44,7 @@ export const WORKS: readonly WorkEntry[] = [
     route: 'wuchang',
     index: '05',
     label: '无常观',
-    blurb: '一只冰杯在暖光里融化、成水、化汽；不待它碎，它已在化。',
+    blurb: '日月轮转，山河迁改；河边起屋、添丁、人老屋倒，又有新炊。',
   },
   {
     route: 'wudewushi',
@@ -56,6 +57,12 @@ export const WORKS: readonly WorkEntry[] = [
     index: '07',
     label: '无生无灭',
     blurb: '树、材、桌、柴、饭、人、土，又到树；一相灭，一相生。',
+  },
+  {
+    route: 'bujingguan',
+    index: '08',
+    label: '不净观',
+    blurb: '薄皮之下，三十二身分、流动与白骨；写意、写实两版，净相不取，不净相也不取。',
   },
 ]
 

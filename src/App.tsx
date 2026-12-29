@@ -7,6 +7,7 @@ import FeiWo from './works/feiwo/FeiWo'
 import WuChang from './works/wuchang/WuChang'
 import WuDeWuShi from './works/wudewushi/WuDeWuShi'
 import WuShengWuMie from './works/wushengwumie/WuShengWuMie'
+import BuJingGuan from './works/bujingguan/BuJingGuan'
 import { WORKS, isWorkRoute, type WorkRoute } from './works/catalogue'
 import './App.css'
 
@@ -19,7 +20,7 @@ const ROUTE_META: Record<
   { title: string; theme: string; color: string; appClass: string }
 > = {
   index: {
-    title: '缘起 · 七图',
+    title: '缘起 · 八图',
     theme: 'day',
     color: '#f4ecda',
     appClass: 'app',
@@ -62,6 +63,12 @@ const ROUTE_META: Record<
   },
   wushengwumie: {
     title: '无生无灭 · 缘起',
+    theme: 'wushengwumie',
+    color: '#f4ecda',
+    appClass: 'app app--wushengwumie',
+  },
+  bujingguan: {
+    title: '不净观 · 缘起',
     theme: 'wushengwumie',
     color: '#f4ecda',
     appClass: 'app app--wushengwumie',
@@ -111,6 +118,7 @@ function App() {
   else if (route === 'wuchang') page = <WuChang />
   else if (route === 'wudewushi') page = <WuDeWuShi />
   else if (route === 'wushengwumie') page = <WuShengWuMie />
+  else if (route === 'bujingguan') page = <BuJingGuan />
 
   return (
     <div className={ROUTE_META[route].appClass}>
@@ -127,7 +135,7 @@ function App() {
           </span>
           <span className="brand-word">
             <span className="brand-name">缘起</span>
-            <span className="brand-latin">YUANQI · 001—007</span>
+            <span className="brand-latin">YUANQI · 001—008</span>
           </span>
         </a>
 
