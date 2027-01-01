@@ -56,7 +56,7 @@ export const WORKS: readonly WorkEntry[] = [
     route: 'wushengwumie',
     index: '07',
     label: '无生无灭',
-    blurb: '树、材、桌、柴、饭、人、土，又到树；一相灭，一相生。',
+    blurb: '树、材、桌、柴、饭、人、土，又到树；原版、重构、心眼三版，心眼版以一眼看物之变，生灭的名字都起在眼后。',
   },
   {
     route: 'bujingguan',

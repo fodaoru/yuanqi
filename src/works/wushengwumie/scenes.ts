@@ -40,8 +40,8 @@ const SERIF =
 
 type Rgb = readonly [number, number, number]
 
-const STATE_NAMES = ['树', '材', '桌', '柴', '饭', '人', '土', '树'] as const
-const STATE_CONTOURS = [
+export const STATE_NAMES = ['树', '材', '桌', '柴', '饭', '人', '土', '树'] as const
+export const STATE_CONTOURS = [
   { x: 0, y: -0.86, rx: 0.65, ry: 0.92 },
   { x: 0, y: -0.28, rx: 0.8, ry: 0.37 },
   { x: 0, y: -0.31, rx: 0.97, ry: 0.42 },
@@ -320,7 +320,7 @@ function drawGround(
    树、木材、桌
    -------------------------------------------------------------------------- */
 
-function drawMatureTree(
+export function drawMatureTree(
   context: CanvasRenderingContext2D,
   elapsed: number,
   wind = 0,
@@ -471,7 +471,7 @@ function drawMatureTree(
   context.restore()
 }
 
-function drawLog(
+export function drawLog(
   context: CanvasRenderingContext2D,
   x: number,
   y: number,
@@ -567,7 +567,7 @@ function drawLog(
   context.restore()
 }
 
-function drawTimberChips(context: CanvasRenderingContext2D) {
+export function drawTimberChips(context: CanvasRenderingContext2D) {
   context.save()
   for (let index = 0; index < 9; index += 1) {
     context.strokeStyle = 'rgba(183, 145, 89, 0.55)'
@@ -582,14 +582,14 @@ function drawTimberChips(context: CanvasRenderingContext2D) {
   context.restore()
 }
 
-function drawTimber(context: CanvasRenderingContext2D) {
+export function drawTimber(context: CanvasRenderingContext2D) {
   drawLog(context, -0.31, -0.18, 0.77, 0.19, 1, -0.012)
   drawLog(context, 0.28, -0.17, 0.76, 0.18, 2, 0.015)
   drawLog(context, -0.035, -0.45, 0.8, 0.185, 3, 0.008)
   drawTimberChips(context)
 }
 
-function drawTable(
+export function drawTable(
   context: CanvasRenderingContext2D,
   legGrow = 1,
 ) {
@@ -771,7 +771,7 @@ function drawSplitPiece(
   context.restore()
 }
 
-function drawFirewood(context: CanvasRenderingContext2D) {
+export function drawFirewood(context: CanvasRenderingContext2D) {
   drawSplitPiece(context, -0.34, -0.16, 0.34, 0.185, -0.04, 1)
   drawSplitPiece(context, 0.0, -0.15, 0.34, 0.195, 0.015, 2)
   drawSplitPiece(context, 0.34, -0.16, 0.33, 0.18, 0.025, 3)
@@ -840,7 +840,7 @@ function drawSteam(
   context.restore()
 }
 
-function drawRiceBowl(
+export function drawRiceBowl(
   context: CanvasRenderingContext2D,
   elapsed: number,
   rice = 1,
@@ -937,7 +937,7 @@ function drawRiceBowl(
   context.restore()
 }
 
-function drawStovePot(
+export function drawStovePot(
   context: CanvasRenderingContext2D,
   elapsed: number,
 ) {
@@ -1033,7 +1033,7 @@ function drawStovePot(
   context.restore()
 }
 
-function drawFire(
+export function drawFire(
   context: CanvasRenderingContext2D,
   elapsed: number,
   amount: number,
@@ -1074,7 +1074,7 @@ function drawFire(
   context.restore()
 }
 
-function drawAxe(
+export function drawAxe(
   context: CanvasRenderingContext2D,
   angle: number,
 ) {
@@ -1105,7 +1105,7 @@ function drawAxe(
    人、土、新树
    -------------------------------------------------------------------------- */
 
-function drawPersonFigure(
+export function drawPersonFigure(
   context: CanvasRenderingContext2D,
   elapsed: number,
 ) {
@@ -1280,7 +1280,7 @@ function drawPersonFigure(
   context.restore()
 }
 
-function drawPersonWithBowl(
+export function drawPersonWithBowl(
   context: CanvasRenderingContext2D,
   elapsed: number,
 ) {
@@ -1288,7 +1288,7 @@ function drawPersonWithBowl(
   drawRiceBowl(context, elapsed, 0, 0)
 }
 
-function drawEarthMound(
+export function drawEarthMound(
   context: CanvasRenderingContext2D,
   elapsed: number,
 ) {
@@ -1429,7 +1429,7 @@ function drawYoungTree(
    名相：朱砂相线 + 名印
    -------------------------------------------------------------------------- */
 
-function drawContour(
+export function drawContour(
   context: CanvasRenderingContext2D,
   contour: { x: number; y: number; rx: number; ry: number },
   progress: number,
@@ -1472,7 +1472,7 @@ function drawContour(
   context.restore()
 }
 
-function drawSeal(
+export function drawSeal(
   context: CanvasRenderingContext2D,
   character: string,
   x: number,
@@ -1580,7 +1580,7 @@ function drawNameLayer(
    七段交接
    -------------------------------------------------------------------------- */
 
-function drawFloatingLeaves(
+export function drawFloatingLeaves(
   context: CanvasRenderingContext2D,
   p: number,
   seed: number,
@@ -1623,7 +1623,7 @@ function drawFloatingLeaves(
   context.restore()
 }
 
-function drawSaw(
+export function drawSaw(
   context: CanvasRenderingContext2D,
   x: number,
   y: number,
@@ -1668,7 +1668,7 @@ function drawSaw(
   context.restore()
 }
 
-function drawPlane(
+export function drawPlane(
   context: CanvasRenderingContext2D,
   x: number,
   y: number,
@@ -1724,7 +1724,7 @@ function drawPlane(
   context.restore()
 }
 
-function drawWoodChips(
+export function drawWoodChips(
   context: CanvasRenderingContext2D,
   x: number,
   y: number,
@@ -1758,13 +1758,13 @@ function drawWoodChips(
   context.restore()
 }
 
-const CUT_LOG_ROW = [
+export const CUT_LOG_ROW = [
   { x: -0.72, y: -0.19, len: 0.64, h: 0.17, seed: 1, tilt: 0 },
   { x: 0, y: -0.19, len: 0.66, h: 0.18, seed: 2, tilt: 0 },
   { x: 0.72, y: -0.19, len: 0.64, h: 0.17, seed: 3, tilt: 0 },
 ] as const
 
-const TIMBER_LOG_TARGET = [
+export const TIMBER_LOG_TARGET = [
   { x: -0.31, y: -0.18, len: 0.77, h: 0.19, seed: 1, tilt: -0.012 },
   { x: 0.28, y: -0.17, len: 0.76, h: 0.18, seed: 2, tilt: 0.015 },
   { x: -0.035, y: -0.45, len: 0.8, h: 0.185, seed: 3, tilt: 0.008 },
@@ -1883,7 +1883,7 @@ function drawPhase0(
   }
 }
 
-function drawWoodBoard(
+export function drawWoodBoard(
   context: CanvasRenderingContext2D,
   x: number,
   y: number,
@@ -2046,7 +2046,7 @@ function drawPhase1(
   }
 }
 
-function drawTableCracks(
+export function drawTableCracks(
   context: CanvasRenderingContext2D,
   p: number,
 ) {
